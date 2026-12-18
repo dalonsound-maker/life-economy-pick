@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>생활경제 픽 · BTC 브리핑 &amp; 코인 노트</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+:root {
+  --bg: #F5F7FB;
+  --surface: #FFFFFF;
+  --surface-soft: #F0F4FA;
+  --navy: #0F172A;
+  --navy-2: #1E293B;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --blue: #2563EB;
+  --blue-soft: #EFF6FF;
+  --gold: #F59E0B;
+  --green: #16A34A;
+  --red: #DC2626;
+  --radius: 20px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Pretendard', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+}
+a { color: inherit; text-decoration: none; }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.brand-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--blue);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+.nav {
+  display: flex;
+  gap: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  overflow-x: auto;
+}
+.nav a:hover { color: var(--blue); }
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.hero {
+  background: radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.24), transparent 45%),
+              linear-gradient(135deg, #0B1120 0%, #172554 100%);
+  color: #fff;
+  border-radius: 26px;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 24px;
+  align-items: center;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #CBD5E1;
+  margin-bottom: 12px;
+}
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ADE80;
+  box-shadow: 0 0 8px #4ADE80;
+}
+.hero h1 {
+  margin: 0 0 22px;
+  font-size: clamp(24px, 3.4vw, 34px);
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+.hero h1 .hl { color: #FBBF24; }
+.price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+}
+.price-main {
+  font-size: clamp(34px, 5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.price-unit { font-size: 15px; color: #94A3B8; font-weight: 600; }
+.chg {
+  font-size: 15px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.chg.up { background: rgba(74, 222, 128, 0.16); color: #4ADE80; }
+.chg.dn { background: rgba(248, 113, 113, 0.16); color: #FCA5A5; }
+.range-wrap { margin-top: 20px; max-width: 440px; }
+.range-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  position: relative;
+  margin: 8px 0;
+}
+.range-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #60A5FA, #FBBF24);
+}
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #CBD5E1;
+}
+.mascot-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  padding: 20px;
+}
+.mascot-cap {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #CBD5E1;
+}
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.sec-head h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+.sec-head p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.metric-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.metric-val {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 6px 0 8px;
+  letter-spacing: -0.02em;
+}
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+.tag.warn { background: #FEF2F2; color: var(--red); }
+.tag.gold { background: #FEF3C7; color: #B45309; }
+.metric-desc { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.summary-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.summary-list {
+  margin: 0 0 18px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn.primary {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.btn.primary:hover { background: var(--blue); border-color: var(--blue); }
+.levels {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.level {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+.level.now {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+.level-k { font-size: 12px; font-weight: 700; color: var(--muted); }
+.level-v { font-size: 19px; font-weight: 800; margin: 6px 0 4px; }
+.level-n { font-size: 12px; color: var(--muted); }
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.blog-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue);
+}
+.blog-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.blog-link {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+.field input[type="number"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+}
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.seg button {
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  font-weight: 700;
+  cursor: pointer;
+}
+.seg button.active.long { background: #DCFCE7; border-color: var(--green); color: #166534; }
+.seg button.active.short { background: #FEE2E2; border-color: var(--red); color: #991B1B; }
+.calc-out {
+  background: var(--surface-soft);
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.calc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+.calc-row strong { font-size: 17px; }
+footer {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 24px; }
+  .grid-4, .levels { grid-template-columns: repeat(2, 1fr); }
+  .grid-3, .grid-2, .calc-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-badge">픽</span>
+      <span>생활경제 픽</span>
+    </a>
+    <nav class="nav">
+      <a href="#metrics">지표</a>
+      <a href="#levels">가격 레벨</a>
+      <a href="#blog">블로그 노트</a>
+      <a href="#news">뉴스·일정</a>
+      <a href="#calc">계산기</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div>
+      <div class="hero-meta">
+        <span class="live-pill"><span class="live-dot" id="live-dot"></span><span id="live-status">OKX 실시간 연동 중</span></span>
+        <span id="asof-text">2026년 12월 18일 금요일 기준</span>
+      </div>
+      <h1>일본이 금리를 올렸고,<br>BTC는 <span class="hl">44,600달러선</span>을 지키는 중이에요</h1>
+      <div class="price-row">
+        <span class="price-main" id="btc-price">44,646</span>
+        <span class="price-unit">USDT (OKX 무기한)</span>
+        <span class="chg dn" id="btc-chg">-0.84%</span>
+      </div>
+      <div class="range-wrap">
+        <div class="range-labels">
+          <span>24h 저가 <strong id="btc-low">44,343</strong></span>
+          <span>오늘 범위</span>
+          <span>24h 고가 <strong id="btc-high">46,493</strong></span>
+        </div>
+        <div class="range-bar">
+          <div class="range-fill" id="range-fill" style="width: 24%"></div>
+        </div>
+      </div>
+    </div>
+    <div class="mascot-box">
+      <svg width="112" height="112" viewBox="0 0 120 120" fill="none" aria-label="삐동이 캐릭터">
+        <rect x="18" y="18" width="84" height="84" rx="26" fill="#2563EB"/>
+        <path d="M38 36V82H82V36M38 56H82" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="51" cy="48" r="4" fill="#0F172A"/>
+        <circle cx="69" cy="48" r="4" fill="#0F172A"/>
+        <circle cx="45" cy="54" r="3.5" fill="#F472B6" opacity="0.75"/>
+        <circle cx="75" cy="54" r="3.5" fill="#F472B6" opacity="0.75"/>
+      </svg>
+      <div class="mascot-cap">생활경제 픽 · 매일 아침 BTC 시황 &amp; 코인 노트</div>
+    </div>
+  </section>
+
+  <section id="metrics">
+    <div class="sec-head">
+      <h2>오늘의 핵심 지표</h2>
+      <p>시장 분위기와 선물 포지션 온도</p>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <div class="metric-label">RSI (14일)</div>
+        <div class="metric-val">30.0</div>
+        <span class="tag gold">과매도 경계</span>
+        <p class="metric-desc">어제 27.2에서 소폭 반등. 30 부근은 단기 과매도 구간이에요.</p>
+      </div>
+      <div class="card">
+        <div class="metric-label">공포·탐욕 지수</div>
+        <div class="metric-val" id="fng-val">8 / 100</div>
+        <span class="tag warn" id="fng-tag">극단적 공포</span>
+        <p class="metric-desc">심리가 바닥권에 머물며 방향성 탐색 중이에요.</p>
+      </div>
+      <div class="card">
+        <div class="metric-label">OKX 펀딩비 (BTC)</div>
+        <div class="metric-val" id="funding-val">+0.0036%</div>
+        <span class="tag">중립·소폭 롱 우위</span>
+        <p class="metric-desc">ETH 선물 현재가 <strong id="eth-price">1,453.6</strong> USDT와 함께 참고하세요.</p>
+      </div>
+      <div class="card">
+        <div class="metric-label">최근 1개월</div>
+        <div class="metric-val" style="color:var(--red)">-27.4%</div>
+        <span class="tag">5거래일 -3.8%</span>
+        <p class="metric-desc">큰 조정 뒤 44K~46K 박스권에서 버티는 흐름입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>생활경제 픽 3줄 요약</h2>
+      <p>바쁠 때 이것만 읽고 시작하세요</p>
+    </div>
+    <div class="summary-card">
+      <ol class="summary-list" id="briefing-lines">
+        <li>일본은행이 기준금리를 1.25% → 1.50%로 0.25%p 인상(31년 만 최고, 7대 2 표결)했지만 시장 예상치에 부합해 충격은 제한적입니다.</li>
+        <li>BTC는 장중 46,493까지 올랐다가 44,343까지 눌린 뒤 44,600달러선을 방어 중이며, RSI 30·공포 지수 8로 심리는 바닥권입니다.</li>
+        <li>오늘 오후 3시 30분 우에다 총재 기자회견에서 내년 추가 인상 속도를 어떻게 언급하는지가 주말 방향의 핵심 변수입니다.</li>
+      </ol>
+      <button class="btn primary" id="copy-btn" type="button">오늘 브리핑 복사하기</button>
+      <span id="copy-msg" style="margin-left:10px;font-size:13px;color:var(--green);font-weight:700;"></span>
+    </div>
+  </section>
+
+  <section id="levels">
+    <div class="sec-head">
+      <h2>주요 가격 레벨</h2>
+      <p>진입·손절 전 위아래 기준선 확인</p>
+    </div>
+    <div class="levels">
+      <div class="level">
+        <div class="level-k">저항 2</div>
+        <div class="level-v">47,379</div>
+        <div class="level-n">상단 돌파 목표 구간</div>
+      </div>
+      <div class="level">
+        <div class="level-k">저항 1</div>
+        <div class="level-v">46,493</div>
+        <div class="level-n">직전 고점 매물대</div>
+      </div>
+      <div class="level now">
+        <div class="level-k" style="color:var(--blue)">현재가 (실시간)</div>
+        <div class="level-v" id="level-now">44,646</div>
+        <div class="level-n">OKX 무기한 기준</div>
+      </div>
+      <div class="level">
+        <div class="level-k">지지 1</div>
+        <div class="level-v">43,600~800</div>
+        <div class="level-n">단기 핵심 방어선</div>
+      </div>
+      <div class="level">
+        <div class="level-k">지지 2</div>
+        <div class="level-v">42,243</div>
+        <div class="level-n">이탈 시 변동성 확대</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog">
+    <div class="sec-head">
+      <h2>티스토리 '생활경제 픽' 코인 노트</h2>
+      <p><a href="https://memo06233.tistory.com" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">블로그 전체 보기 →</a></p>
+    </div>
+    <div class="grid-3">
+      <a class="card blog-card" href="https://memo06233.tistory.com/6" target="_blank" rel="noopener">
+        <div>
+          <span class="tag">6호 · 12/18 발행</span>
+          <h3 class="blog-title" style="margin-top:10px;">ECB 금리인상과 영란은행 깜짝 동결, 비트코인 45K 반등</h3>
+          <p class="metric-desc">유럽중앙은행 2.75% 인상과 BOE 5대 4 동결이 만든 달러·금리 흐름과 BTC 45K 반등 배경 정리.</p>
+        </div>
+        <span class="blog-link">티스토리에서 읽기 →</span>
+      </a>
+      <a class="card blog-card" href="https://memo06233.tistory.com/4" target="_blank" rel="noopener">
+        <div>
+          <span class="tag">4호 · 12/17 발행</span>
+          <h3 class="blog-title" style="margin-top:10px;">세계 4대 중앙은행 금리인상 슈퍼위크와 비트코인 44K 시황</h3>
+          <p class="metric-desc">연준·ECB·BOE·BOJ 일정이 몰린 슈퍼위크 주간, 선물 펀딩비와 변동성 체크포인트.</p>
+        </div>
+        <span class="blog-link">티스토리에서 읽기 →</span>
+      </a>
+      <a class="card blog-card" href="https://memo06233.tistory.com/2" target="_blank" rel="noopener">
+        <div>
+          <span class="tag">2호 · 12/16 발행</span>
+          <h3 class="blog-title" style="margin-top:10px;">비트코인 44,000달러대 공방, 강달러와 펀딩비 정리</h3>
+          <p class="metric-desc">선물 펀딩비 읽는 법과 강달러 국면에서 지지선 체크 기준 정리.</p>
+        </div>
+        <span class="blog-link">티스토리에서 읽기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="sec-head">
+      <h2>가격을 움직인 뉴스 &amp; 다가오는 일정</h2>
+      <p>최근 24시간 핵심 요약</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag">매크로 · 일본</span>
+        <h3 style="margin:10px 0 6px;font-size:17px;">일본은행 금리 1.50% 인상 (31년 만 최고)</h3>
+        <p class="metric-desc">7대 2 표결로 0.25%p 인상, 올해 세 번째 인상. 엔화가 161엔 부근에서 안정돼 선반영 인식이 우세합니다.</p>
+      </div>
+      <div class="card">
+        <span class="tag warn">자금 흐름 · ETF</span>
+        <h3 style="margin:10px 0 6px;font-size:17px;">미국 BTC 현물 ETF, 5거래일 연속 유출</h3>
+        <p class="metric-desc">최근 사흘간 약 8.25억 달러가 순유출되며 단기 기관 수급이 다소 식어 있는 상태입니다.</p>
+      </div>
+      <div class="card">
+        <span class="tag gold">오늘 15:30 KST</span>
+        <h3 style="margin:10px 0 6px;font-size:17px;">우에다 일본은행 총재 기자회견</h3>
+        <p class="metric-desc">내년 추가 금리 인상 속도 발언에 따라 엔화·위험자산 단기 변동성이 커질 수 있습니다.</p>
+      </div>
+      <div class="card">
+        <span class="tag">12/25 금요일</span>
+        <h3 style="margin:10px 0 6px;font-size:17px;">BTC 월간 옵션 만기</h3>
+        <p class="metric-desc">연말 얇은 유동성과 옵션 만기가 겹쳐 만기 전후 급등락에 유의해야 하는 일정입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="calc">
+    <div class="sec-head">
+      <h2>포지션 &amp; 손절·청산가 계산기</h2>
+      <p>들어가기 전에 손절선(-10%/-20%)부터 확인하세요</p>
+    </div>
+    <div class="card calc-grid">
+      <div>
+        <div class="field">
+          <label>포지션 방향</label>
+          <div class="seg">
+            <button type="button" id="btn-long" class="active long">롱 (상승)</button>
+            <button type="button" id="btn-short">숏 (하락)</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>진입 가격 (USDT) <button type="button" id="use-now" style="margin-left:8px;font-size:11px;padding:2px 8px;border-radius:6px;border:1px solid var(--border);background:var(--surface-soft);cursor:pointer;">현재가 넣기</button></label>
+          <input type="number" id="in-entry" value="44646" step="1">
+        </div>
+        <div class="field">
+          <label>증거금 (USDT)</label>
+          <input type="number" id="in-margin" value="20" step="1">
+        </div>
+        <div class="field">
+          <label>레버리지: <strong id="lev-txt">10x</strong></label>
+          <input type="range" id="in-lev" min="1" max="100" value="10" style="width:100%;">
+        </div>
+      </div>
+      <div class="calc-out">
+        <div class="calc-row"><span>포지션 규모</span><strong id="out-size">200 USDT</strong></div>
+        <div class="calc-row"><span>청산 추정 가격 (MMR 0.5%)</span><strong id="out-liq" style="color:var(--red)">40,405 USDT</strong></div>
+        <div class="calc-row"><span>증거금 -10% 손절가</span><strong id="out-sl10">44,200 USDT</strong></div>
+        <div class="calc-row"><span>증거금 -20% 손절가</span><strong id="out-sl20">43,753 USDT</strong></div>
+        <div class="calc-row"><span>가격 1% 역행 시 손익</span><strong id="out-1pct">-2.00 USDT (-10%)</strong></div>
+        <p class="metric-desc" style="margin-top:4px;">유지증거금률 0.5% 가정 추정치입니다. 실제 청산가는 거래소·마진 모드에 따라 다를 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card" style="background:linear-gradient(135deg,#0F172A,#1E293B);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+      <div style="max-width:600px;">
+        <span class="tag" style="background:rgba(255,255,255,.14);color:#FBBF24;">OKX 거래소 · 추천인 혜택</span>
+        <h2 style="margin:10px 0 6px;font-size:20px;">OKX에서 거래하신다면, 수수료 할인부터 챙기세요</h2>
+        <p style="margin:0;font-size:13px;color:#CBD5E1;">아래 링크로 가입하시면 거래 수수료 할인 혜택을 받으실 수 있습니다. 추천인 링크를 통해 가입·거래 시 운영자에게 수수료 일부가 지급될 수 있습니다.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+        <a class="btn primary" style="background:#2563EB;border-color:#2563EB;" href="https://okx.com/join/FY3AMY6Z" target="_blank" rel="noopener">OKX 수수료 할인 가입하기 →</a>
+        <button class="btn" id="copy-ref-btn" type="button">코드 복사: FY3AMY6Z</button>
+        <span id="copy-ref-msg" style="font-size:12px;color:#4ADE80;font-weight:700;"></span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>이 웹사이트는 시황 정리 및 개인 기록·학습용이며 투자 조언이 아닙니다. 암호화폐 선물 거래는 원금 전액 손실 위험이 있는 고위험 투자입니다.</div>
+    <div>© 2026 생활경제 픽 (memo06233.tistory.com)</div>
+  </footer>
+</main>
+
+<script>
+let side = 'long';
+let liveBtc = 44646;
+
+function fmt(n, d = 0) {
+  return Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+
+function calc() {
+  const entry = parseFloat(document.getElementById('in-entry').value) || 0;
+  const margin = parseFloat(document.getElementById('in-margin').value) || 0;
+  const lev = parseFloat(document.getElementById('in-lev').value) || 1;
+  document.getElementById('lev-txt').textContent = lev + 'x';
+  const size = margin * lev;
+  const mmr = 0.005;
+  const liq = side === 'long'
+    ? entry * (1 - 1 / lev + mmr)
+    : entry * (1 + 1 / lev - mmr);
+  const sl10 = side === 'long' ? entry * (1 - 0.1 / lev) : entry * (1 + 0.1 / lev);
+  const sl20 = side === 'long' ? entry * (1 - 0.2 / lev) : entry * (1 + 0.2 / lev);
+  const onePct = size * 0.01;
+  const onePctRoe = lev;
+
+  document.getElementById('out-size').textContent = fmt(size, 0) + ' USDT';
+  document.getElementById('out-liq').textContent = fmt(Math.max(0, liq), 1) + ' USDT';
+  document.getElementById('out-sl10').textContent = fmt(Math.max(0, sl10), 1) + ' USDT';
+  document.getElementById('out-sl20').textContent = fmt(Math.max(0, sl20), 1) + ' USDT';
+  document.getElementById('out-1pct').textContent = `-${fmt(onePct, 2)} USDT (-${onePctRoe}%)`;
+}
+
+document.getElementById('btn-long').onclick = () => {
+  side = 'long';
+  document.getElementById('btn-long').className = 'active long';
+  document.getElementById('btn-short').className = '';
+  calc();
+};
+document.getElementById('btn-short').onclick = () => {
+  side = 'short';
+  document.getElementById('btn-short').className = 'active short';
+  document.getElementById('btn-long').className = '';
+  calc();
+};
+['in-entry', 'in-margin', 'in-lev'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calc);
+});
+document.getElementById('use-now').onclick = () => {
+  document.getElementById('in-entry').value = Math.round(liveBtc);
+  calc();
+};
+
+document.getElementById('copy-btn').onclick = async () => {
+  const lines = Array.from(document.querySelectorAll('#briefing-lines li')).map((li, i) => `${i + 1}. ${li.textContent}`);
+  const text = `[생활경제 픽 BTC 브리핑 · 현재가 ${fmt(liveBtc, 1)} USDT]\n` + lines.join('\n');
+  try {
+    await navigator.clipboard.writeText(text);
+    document.getElementById('copy-msg').textContent = '복사 완료!';
+    setTimeout(() => (document.getElementById('copy-msg').textContent = ''), 2000);
+  } catch {
+    document.getElementById('copy-msg').textContent = '클립보드 권한을 확인해 주세요.';
+  }
+};
+
+document.getElementById('copy-ref-btn').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText('FY3AMY6Z');
+    document.getElementById('copy-ref-msg').textContent = '코드 복사됨!';
+    setTimeout(() => (document.getElementById('copy-ref-msg').textContent = ''), 2000);
+  } catch {}
+};
+
+async function loadLive() {
+  try {
+    const [btcRes, ethRes, fundRes] = await Promise.all([
+      fetch('https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT-SWAP'),
+      fetch('https://www.okx.com/api/v5/market/ticker?instId=ETH-USDT-SWAP'),
+      fetch('https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP')
+    ]);
+    const btcJson = await btcRes.json();
+    const ethJson = await ethRes.json();
+    const fundJson = await fundRes.json();
+
+    const b = btcJson?.data?.[0];
+    if (b) {
+      const last = parseFloat(b.last);
+      const open = parseFloat(b.open24h);
+      const low = parseFloat(b.low24h);
+      const high = parseFloat(b.high24h);
+      const pct = ((last - open) / open) * 100;
+      liveBtc = last;
+      document.getElementById('btc-price').textContent = fmt(last, 1);
+      document.getElementById('level-now').textContent = fmt(last, 1);
+      document.getElementById('btc-low').textContent = fmt(low, 0);
+      document.getElementById('btc-high').textContent = fmt(high, 0);
+      const chgEl = document.getElementById('btc-chg');
+      chgEl.textContent = (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%';
+      chgEl.className = 'chg ' + (pct >= 0 ? 'up' : 'dn');
+      const ratio = high > low ? Math.min(100, Math.max(0, ((last - low) / (high - low)) * 100)) : 50;
+      document.getElementById('range-fill').style.width = ratio.toFixed(1) + '%';
+      document.getElementById('asof-text').textContent = '실시간 OKX 시세 반영 · ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+    }
+    const e = ethJson?.data?.[0];
+    if (e) {
+      document.getElementById('eth-price').textContent = fmt(parseFloat(e.last), 1);
+    }
+    const f = fundJson?.data?.[0];
+    if (f) {
+      const fr = parseFloat(f.fundingRate) * 100;
+      document.getElementById('funding-val').textContent = (fr >= 0 ? '+' : '') + fr.toFixed(4) + '%';
+    }
+  } catch {
+    document.getElementById('live-status').textContent = '스냅샷 기준 (12/18)';
+    document.getElementById('live-dot').style.background = '#FBBF24';
+  }
+
+  try {
+    const fngRes = await fetch('https://api.alternative.me/fng/?limit=1');
+    const fngJson = await fngRes.json();
+    const item = fngJson?.data?.[0];
+    if (item) {
+      document.getElementById('fng-val').textContent = `${item.value} / 100`;
+      document.getElementById('fng-tag').textContent = item.value_classification;
+    }
+  } catch {}
+}
+
+calc();
+loadLive();
+setInterval(loadLive, 30000);
+</script>
+</body>
+</html>

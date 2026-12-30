@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dalonsound-maker.github.io/life-economy-pick/autoremote-jobs/sitemap.xml

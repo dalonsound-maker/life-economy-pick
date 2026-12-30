@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://dalonsound-maker.github.io/life-economy-pick/calcdesk/sitemap.xml

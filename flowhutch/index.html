@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowHutch — Import-ready n8n workflows &amp; AI agent skills</title>
+<meta name="description" content="FlowHutch sells import-ready n8n workflow templates and AI agent skills for solo founders and small teams. Free Starter Kit ($0+) and Pro Automation Vault ($29 one-time). No server, no subscription.">
+<meta property="og:title" content="FlowHutch — Import-ready n8n workflows & AI agent skills">
+<meta property="og:description" content="12 n8n workflows + 10 AI agent skills for leads, invoices, support, content, KPIs and more. Import, connect your accounts, switch on.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2334D399'/%3E%3Cpath d='M9 10v12h13' stroke='%23062018' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#included">Skip to the included items</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top" aria-label="FlowHutch home">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="brand-name">FlowHutch</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#included">What's included</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-ghost btn-sm" href="#" data-gumroad="free">Free kit</a>
+      <a class="btn btn-primary btn-sm" href="#" data-gumroad="pro">Get Pro · $29</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============================= HERO ============================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">n8n workflows + AI agent skills</p>
+        <h1>Automations that <span class="grad">run themselves.</span></h1>
+        <p class="lead">Import-ready n8n workflows and structured AI agent skills for solo founders and small teams. Connect your own accounts, flip the switch, and let leads, invoices, support and reports handle themselves.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#" data-gumroad="pro">Get the Pro Vault — $29</a>
+          <a class="btn btn-outline btn-lg" href="#" data-gumroad="free">Start free ($0+)</a>
+        </div>
+        <ul class="hero-stats" aria-label="At a glance">
+          <li><strong>12</strong><span>n8n workflows</span></li>
+          <li><strong>10</strong><span>agent skills</span></li>
+          <li><strong>$0</strong><span>server cost</span></li>
+          <li><strong>1×</strong><span>one-time price</span></li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img class="art-main" src="assets/covers/cover-pro-1280x720.png" alt="" width="1280" height="720" loading="eager">
+        <div class="art-cards">
+          <img src="assets/covers/card-free-600x600.png" alt="" width="600" height="600" loading="eager">
+          <img src="assets/covers/card-pro-600x600.png" alt="" width="600" height="600" loading="eager">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= INCLUDED / CATALOG ============================= -->
+  <section id="included" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Live catalog</p>
+        <h2>Search everything inside the vault</h2>
+        <p class="section-sub">The same 22 items that ship in the packs: 12 workflows (3 Starter + 9 Pro-exclusive) and 10 skills (3 Starter + 7 Pro-exclusive). Search by task, tool or trigger, then open any card for the full node list.</p>
+      </div>
+
+      <div class="catalog-controls" role="search">
+        <label class="search-box">
+          <span class="sr-only">Search workflows and skills</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.55 13.46l5.24 5.25 1.41-1.41-5.25-5.24A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z" fill="currentColor"/></svg>
+          <input id="search-input" type="search" placeholder="Search: invoice, slack, notion, webhook, kpi…" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="filter-group" role="group" aria-label="Filter by tier">
+          <button class="chip is-active" type="button" data-filter-tier="all">All tiers</button>
+          <button class="chip" type="button" data-filter-tier="free">Starter · free</button>
+          <button class="chip" type="button" data-filter-tier="pro">Pro-exclusive</button>
+        </div>
+        <div class="filter-group" role="group" aria-label="Filter by type">
+          <button class="chip is-active" type="button" data-filter-type="all">Everything</button>
+          <button class="chip" type="button" data-filter-type="workflow">Workflows</button>
+          <button class="chip" type="button" data-filter-type="skill">Skills</button>
+        </div>
+      </div>
+
+      <div class="catalog-meta">
+        <p id="result-count" class="result-count" role="status" aria-live="polite">Showing 22 of 22 items</p>
+        <button id="reset-filters" class="link-btn" type="button">Reset filters</button>
+      </div>
+
+      <div id="catalog-grid" class="catalog-grid" aria-live="polite"></div>
+      <p id="empty-state" class="empty-state" hidden>No items match that search. Try “slack”, “sheets”, “gmail”, “webhook” or reset the filters.</p>
+    </div>
+  </section>
+
+  <!-- ============================= PRICING ============================= -->
+  <section id="pricing" class="section section-alt">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Pricing</p>
+        <h2>Start free. Upgrade when you want the whole back office.</h2>
+        <p class="section-sub">Both packs are one-time purchases on Gumroad. No subscription, no per-task fees, nothing for us to host.</p>
+      </div>
+
+      <div class="price-grid">
+        <article class="price-card" aria-labelledby="price-free-title">
+          <header>
+            <p class="tier-tag">Free Starter Kit</p>
+            <h3 id="price-free-title"><span class="price">$0+</span> <span class="price-note">pay what you want</span></h3>
+            <p class="price-desc">A real, working starter kit — not a demo. Prove the workflow on your own accounts this afternoon.</p>
+          </header>
+          <ul class="feature-list">
+            <li><strong>3</strong> n8n workflows — Daily News Brief, Lead Intake, GitHub Release Radar</li>
+            <li><strong>3</strong> AI agent skills — PR code review, SEO on-page audit, support triage</li>
+            <li>Quickstart PDF (6 pages) + README with curl tests</li>
+            <li>All workflows verified against n8n 3.7.x node schemas</li>
+            <li>Single-user license · personal &amp; client work</li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="#" data-gumroad="free">Download the free kit</a>
+          <p class="price-foot">Gumroad · $0+ (PWYW) · instant ZIP download</p>
+        </article>
+
+        <article class="price-card price-card-pro" aria-labelledby="price-pro-title">
+          <div class="ribbon">Best value</div>
+          <header>
+            <p class="tier-tag pro">Pro Automation Vault</p>
+            <h3 id="price-pro-title"><span class="price">$29</span> <span class="price-note">one-time</span></h3>
+            <p class="price-desc">The full vault: every workflow and skill, plus the operations guide that keeps setup fast and API spend tiny.</p>
+          </header>
+          <ul class="feature-list">
+            <li><strong>12</strong> n8n workflows — the 3 Starter ones <em>plus 9 Pro-exclusive</em>: lead enrichment &amp; Gmail follow-up drafts, invoice/receipt extraction, content repurposer, support triage, weekly KPI digest, competitor change detector, Shopify order anomaly alerts, meeting notes → Notion action items, error log auto-summary</li>
+            <li><strong>10</strong> AI agent skills — 3 Starter <em>plus 7 Pro-exclusive</em>, each with SKILL.md + JSON Schema + worked example</li>
+            <li>Setup &amp; Operations Guide PDF (11 pages): credentials matrix, security checklist, API cost-control playbook, troubleshooting</li>
+            <li>CATALOG.md + machine-readable manifest.json (SHA-256 per file)</li>
+            <li>Free v1.x updates at the same download link</li>
+            <li>Single-user license · personal &amp; client work</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="#" data-gumroad="pro">Get the Pro Vault — $29</a>
+          <p class="price-foot">Gumroad · $29 one-time · instant ZIP download</p>
+        </article>
+      </div>
+
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <caption class="sr-only">Free Starter Kit and Pro Automation Vault comparison</caption>
+          <thead>
+            <tr><th scope="col">What you get</th><th scope="col">Free Starter Kit</th><th scope="col">Pro Automation Vault</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">n8n workflows (JSON)</th><td>3</td><td>12 (3 Starter + 9 Pro-exclusive)</td></tr>
+            <tr><th scope="row">AI agent skills (SKILL.md + schema + example)</th><td>3</td><td>10 (3 Starter + 7 Pro-exclusive)</td></tr>
+            <tr><th scope="row">Quickstart PDF</th><td>✓</td><td>✓ (included)</td></tr>
+            <tr><th scope="row">Setup &amp; Operations Guide PDF</th><td>—</td><td>✓ (11 pages)</td></tr>
+            <tr><th scope="row">CATALOG.md + manifest.json (file hashes)</th><td>manifest only</td><td>✓</td></tr>
+            <tr><th scope="row">Credential placeholders + setup sticky notes</th><td>✓</td><td>✓</td></tr>
+            <tr><th scope="row">Updates</th><td>v1.x</td><td>v1.x</td></tr>
+            <tr><th scope="row">Price</th><td><strong>$0+</strong></td><td><strong>$29 one-time</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= HOW IT WORKS ============================= -->
+  <section id="how" class="section">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">How it works</p>
+        <h2>Three steps. No server, no code, no subscription.</h2>
+      </div>
+      <ol class="steps-grid">
+        <li class="step-card">
+          <span class="step-num">1</span>
+          <h3>Import the JSON</h3>
+          <p>In n8n choose <em>Workflows → Add workflow → ⋯ → Import from File…</em> and pick a workflow. Every canvas comes with a blue setup sticky note telling you exactly what to edit.</p>
+        </li>
+        <li class="step-card">
+          <span class="step-num">2</span>
+          <h3>Connect your own accounts</h3>
+          <p>Nodes carry <code>REPLACE_ME_*</code> placeholders, never secrets. Pick your OpenAI, Slack, Google, Gmail, Notion, Telegram or Shopify credential in the node — n8n stores it encrypted.</p>
+        </li>
+        <li class="step-card">
+          <span class="step-num">3</span>
+          <h3>Test once, then toggle Active</h3>
+          <p>Run <em>Execute workflow</em>, check the output, flip <em>Active</em>. Schedules, webhooks and triggers take it from there — and workflow 12 can watch all of them for errors.</p>
+        </li>
+      </ol>
+      <ul class="assurance-list" aria-label="Quality checks">
+        <li><strong>Schema-verified:</strong> every node parameter checked against the schemas generated from n8n-nodes-base 3.7.6 &amp; @n8n/n8n-nodes-langchain 3.7.6.</li>
+        <li><strong>Logic-tested:</strong> every Code node runs against realistic fixtures (empty data, bad input, API failures, duplicate suppression).</li>
+        <li><strong>Structurally checked:</strong> unique node IDs, intact connections, reachable from the trigger, no embedded secrets or unfinished markers.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================= FAQ ============================= -->
+  <section id="faq" class="section section-alt">
+    <div class="wrap narrow">
+      <div class="section-head center">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions, answered</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Do I need n8n Cloud?</summary>
+          <p>No. Any n8n instance works — n8n Cloud or self-hosted. The workflows were validated against the node schemas in n8n 3.7.x; older instances that still ship the same node versions work too.</p>
+        </details>
+        <details>
+          <summary>Do I need a server or any hosting from you?</summary>
+          <p>Nothing. Everything runs inside your own n8n workspace. The packs are plain files (JSON, Markdown, PDF) delivered as a ZIP by Gumroad.</p>
+        </details>
+        <details>
+          <summary>What accounts and API keys do I need?</summary>
+          <p>Every workflow uses your own OpenAI key for the AI step. Each workflow then needs only the destination accounts it touches — Slack, Google Sheets, Gmail, Notion, Telegram or Shopify — listed on every card above. No keys are included in the packs.</p>
+        </details>
+        <details>
+          <summary>How much will OpenAI usage cost?</summary>
+          <p>The workflows default to <code>gpt-4o-mini</code> with built-in text caps (for example, article text 9,000 chars, invoice text 14,000 chars, stack traces 3,000 chars), so a daily workflow is typically well under a few cents a day. The Pro Setup Guide includes a full API cost-control playbook.</p>
+        </details>
+        <details>
+          <summary>Can I use a different AI provider?</summary>
+          <p>Yes. Swap the OpenAI Chat Model node for your provider's chat-model node in n8n (Anthropic, Gemini, etc.). Keep the prompt and the Structured Output Parser — the downstream steps expect the same field names.</p>
+        </details>
+        <details>
+          <summary>Will you send my emails or post to my customers automatically?</summary>
+          <p>No. The lead follow-up (workflow 04) creates a <strong>Gmail draft</strong> for you to review. Support triage logs tickets and drafts replies in a sheet — it never emails customers. You stay in control of anything customer-facing.</p>
+        </details>
+        <details>
+          <summary>Can I use these for client work?</summary>
+          <p>Yes. The single-user license covers unlimited personal and client projects. You may not resell or redistribute the files (or a lightly modified version) as a template pack, course or public repo.</p>
+        </details>
+        <details>
+          <summary>Are you affiliated with n8n?</summary>
+          <p>No. FlowHutch is an independent product and is not affiliated with, endorsed by or sponsored by n8n GmbH. n8n is a trademark of its respective owner.</p>
+        </details>
+        <details>
+          <summary>Refunds &amp; support?</summary>
+          <p>Refunds follow the policy on the Gumroad product page at the time of purchase. For setup help or bug reports, email <a href="mailto:dalonsound@gmail.com">dalonsound@gmail.com</a> with the product name in the subject.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="#top" aria-label="FlowHutch home">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="brand-name">FlowHutch</span>
+      </a>
+      <p class="footer-note">Import-ready n8n workflows and AI agent skills for people who'd rather ship than babysit spreadsheets.</p>
+    </div>
+    <div>
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#" data-gumroad="free">Free Starter Kit ($0+)</a></li>
+        <li><a href="#" data-gumroad="pro">Pro Automation Vault ($29)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#included">Included items</a></li>
+        <li><a href="#pricing">Pricing comparison</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:dalonsound@gmail.com">dalonsound@gmail.com</a></li>
+        <li>Support: <span class="muted">"FlowHutch Free Kit" / "FlowHutch Pro Vault"</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© 2027 FlowHutch. Single-user license — personal &amp; client use; no resale or redistribution. AI-generated output can be wrong; review before sending to customers.</p>
+    <p>FlowHutch is an independent product and is not affiliated with, endorsed by or sponsored by n8n GmbH. n8n is a trademark of its respective owner. All other product names and trademarks belong to their respective owners.</p>
+    <p>
+      Store links open the official FlowHutch product pages on Gumroad.
+    </p>
+  </div>
+</footer>
+
+<!-- ============================= DETAIL MODAL ============================= -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" type="button" aria-label="Close details" data-close-modal>✕</button>
+    <div id="modal-body" class="modal-body"></div>
+  </div>
+</div>
+
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
